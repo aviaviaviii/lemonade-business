@@ -1,0 +1,25 @@
+$kind: http-request
+description: Full replacement update of a product. All fields required.
+  Admin-only operation.
+url: "{{baseUrl}}/api/v1/products/:productId"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  productId: "{{productId}}"
+body:
+  type: json
+  content: >-
+    {
+      "name": "Classic Lemonade",
+      "description": "Our signature fresh-squeezed lemonade — now with organic lemons!",
+      "category": "signature",
+      "available": true,
+      "sizes": {
+        "small": 3.25,
+        "medium": 4.00,
+        "large": 4.75
+      },
+      "addons": ["extra_sugar", "less_sugar", "extra_ice", "mint", "strawberry", "no_ice"]
+    }
+order: 4000

@@ -1,0 +1,33 @@
+$kind: http-request
+description: "Staff confirms the order. Status transitions: pending → confirmed."
+url: "{{baseUrl}}/api/v1/orders/:orderId/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  orderId: "{{e2eOrderId}}"
+body:
+  type: json
+  content: |-
+    {
+      "status": "confirmed",
+      "note": "Order accepted — sent to kitchen"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status update returns 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Order status is now confirmed', function () {
+          const json = pm.response.json();
+          pm.expect(json.status).to.equal('confirmed');
+      });
+
+      pm.test('Order ID is unchanged', function () {
+          const json = pm.response.json();
+          pm.expect(json.id).to.equal(pm.collectionVariables.get('e2eOrderId'));
+      });
+    language: text/javascript
+order: 3000

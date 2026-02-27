@@ -1,0 +1,32 @@
+$kind: http-request
+description: >-
+  Retrieve a paginated list of orders. Supports filtering by status, customer
+  email, and date.
+
+
+  Returns an object with `data` (array of orders) and `pagination` metadata.
+url: "{{baseUrl}}/api/v1/orders"
+method: GET
+queryParams:
+  - key: status
+    value: pending
+    disabled: true
+    description: "Filter by status: pending | confirmed | preparing | ready |
+      delivered | cancelled"
+  - key: customerEmail
+    value: jane@example.com
+    disabled: true
+    description: Filter by customer email
+  - key: date
+    value: 2026-02-27
+    disabled: true
+    description: Filter by order date (YYYY-MM-DD)
+  - key: page
+    value: "1"
+    disabled: true
+    description: "Page number (default: 1)"
+  - key: limit
+    value: "20"
+    disabled: true
+    description: "Results per page (default: 20, max: 100)"
+order: 2000

@@ -1,0 +1,10 @@
+$kind: http-request
+description: |-
+  Cancel an order. Equivalent to PATCH status → cancelled.
+
+  **Returns 409** if the order has already been delivered.
+url: "{{baseUrl}}/api/v1/orders/:orderId"
+method: DELETE
+pathVariables:
+  orderId: "{{orderId}}"
+order: 6000

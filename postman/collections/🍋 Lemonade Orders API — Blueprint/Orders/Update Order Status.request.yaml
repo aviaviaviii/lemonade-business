@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Advance the order through its lifecycle. Valid transitions:
+
+  | From | To |
+  |---|---|
+  | pending | confirmed |
+  | confirmed | preparing |
+  | preparing | ready |
+  | ready | delivered |
+  | any (except delivered) | cancelled |
+
+  Invalid transitions return **422 Unprocessable Entity**.
+url: "{{baseUrl}}/api/v1/orders/:orderId/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  orderId: "{{orderId}}"
+body:
+  type: json
+  content: |-
+    {
+      "status": "confirmed",
+      "note": "Order confirmed and sent to kitchen"
+    }
+order: 5000

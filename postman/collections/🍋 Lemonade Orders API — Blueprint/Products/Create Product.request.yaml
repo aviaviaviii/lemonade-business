@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Create a new product on the menu. Admin-only operation.
+
+  **Sizes:** small | medium | large
+  **Add-ons:** extra_sugar | less_sugar | extra_ice | mint | strawberry | no_ice
+url: "{{baseUrl}}/api/v1/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: >-
+    {
+      "name": "Classic Lemonade",
+      "description": "Our signature fresh-squeezed lemonade with the perfect balance of sweet and tart",
+      "category": "signature",
+      "available": true,
+      "sizes": {
+        "small": 3.00,
+        "medium": 3.75,
+        "large": 4.50
+      },
+      "addons": ["extra_sugar", "less_sugar", "extra_ice", "mint", "strawberry"]
+    }
+order: 3000

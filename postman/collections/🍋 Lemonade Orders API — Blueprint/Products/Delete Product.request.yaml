@@ -1,0 +1,10 @@
+$kind: http-request
+description: |-
+  Permanently removes a product from the menu. Admin-only operation.
+
+  **Returns 409** if the product is referenced by any active orders.
+url: "{{baseUrl}}/api/v1/products/:productId"
+method: DELETE
+pathVariables:
+  productId: "{{productId}}"
+order: 5000

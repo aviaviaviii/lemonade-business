@@ -1,0 +1,8 @@
+$kind: http-request
+description: Retrieve the full details of a specific order including all items,
+  pricing, delivery info, and status history.
+url: "{{baseUrl}}/api/v1/orders/:orderId"
+method: GET
+pathVariables:
+  orderId: "{{orderId}}"
+order: 3000

@@ -1,0 +1,24 @@
+$kind: http-request
+description: Attempts an invalid status transition on a cancelled order. Expects
+  a 409 or 422 error response.
+url: "{{baseUrl}}/api/v1/orders/:orderId/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  orderId: "{{e2eOrderId}}"
+body:
+  type: json
+  content: |-
+    {
+      "status": "delivered"
+    }
+scripts:
+  - type: afterResponse
+    code: >-
+      pm.test('Cancelled order cannot be delivered — returns 422 or 409',
+      function () {
+          pm.expect(pm.response.code).to.be.oneOf([409, 422]);
+      });
+    language: text/javascript
+order: 3000

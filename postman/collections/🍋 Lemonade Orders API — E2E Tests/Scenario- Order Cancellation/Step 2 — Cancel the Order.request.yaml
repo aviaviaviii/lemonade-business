@@ -1,0 +1,16 @@
+$kind: http-request
+description: Cancels the order created in the previous step.
+url: "{{baseUrl}}/api/v1/orders/:orderId"
+method: DELETE
+pathVariables:
+  orderId: "{{e2eOrderId}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Order cancelled successfully', function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 204]);
+      });
+
+      pm.collectionVariables.unset('e2eOrderId');
+    language: text/javascript
+order: 2000

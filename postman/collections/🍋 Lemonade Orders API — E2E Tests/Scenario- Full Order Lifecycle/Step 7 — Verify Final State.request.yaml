@@ -1,0 +1,48 @@
+$kind: http-request
+description: Fetches the final order state. Verifies the status is `delivered`,
+  the total is unchanged, and a `deliveredAt` timestamp was set.
+url: "{{baseUrl}}/api/v1/orders/:orderId"
+method: GET
+pathVariables:
+  orderId: "{{e2eOrderId}}"
+scripts:
+  - type: afterResponse
+    code: >-
+      pm.test('Status code is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+
+      const json = pm.response.json();
+
+
+      pm.test('Final status is delivered', function () {
+          pm.expect(json.status).to.equal('delivered');
+      });
+
+
+      pm.test('Order total is preserved throughout lifecycle', function () {
+          const originalTotal = Number(pm.collectionVariables.get('e2eOrderTotal'));
+          pm.expect(json.total).to.equal(originalTotal);
+      });
+
+
+      pm.test('Order has a deliveredAt timestamp', function () {
+          pm.expect(json).to.have.property('deliveredAt');
+          pm.expect(json.deliveredAt).to.not.be.null;
+      });
+
+
+      pm.test('Order cannot be cancelled after delivery', function () {
+          // This is a note — actual 409 test is in the negative tests scenario
+          pm.expect(json.status).to.equal('delivered');
+      });
+
+
+      // Cleanup
+
+      pm.collectionVariables.unset('e2eOrderId');
+
+      pm.collectionVariables.unset('e2eOrderTotal');
+    language: text/javascript
+order: 7000

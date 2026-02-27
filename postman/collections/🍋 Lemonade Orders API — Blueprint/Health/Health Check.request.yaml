@@ -1,0 +1,6 @@
+$kind: http-request
+description: Returns server uptime and status. Useful for load balancer health
+  checks and monitoring.
+url: "{{baseUrl}}/health"
+method: GET
+order: 1000

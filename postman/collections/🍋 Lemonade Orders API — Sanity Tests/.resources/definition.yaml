@@ -1,0 +1,16 @@
+$kind: collection-definition
+description: >-
+  Quick smoke tests to verify the API is alive and core functionality is working
+  after a deployment.
+
+
+  Run this collection first. If anything here fails, do not proceed to E2E
+  tests.
+
+
+  **Expected run time:** < 5 seconds
+
+  **Side effects:** Creates and then cancels one test order.
+variables:
+  baseUrl: http://localhost:3000
+  sanityOrderId: ""

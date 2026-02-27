@@ -1,0 +1,26 @@
+$kind: collection-definition
+description: >-
+  End-to-end tests that simulate a real customer order from placement through
+  delivery.
+
+
+  Each request chains into the next using collection variables. Run the
+  collection in order — do not skip steps.
+
+
+  **Scenario: Full Order Lifecycle**
+
+  Place order → Verify pending → Confirm → Prepare → Mark ready → Deliver →
+  Verify final state
+
+
+  **Prerequisites:** Sanity collection passing. A product with ID `prod_001`
+  must exist.
+
+
+  **Side effects:** Creates an order that progresses to `delivered`. Not
+  reversible.
+variables:
+  baseUrl: http://localhost:3000
+  e2eOrderId: ""
+  e2eOrderTotal: ""

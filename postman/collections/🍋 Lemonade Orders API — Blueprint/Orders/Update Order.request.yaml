@@ -1,0 +1,34 @@
+$kind: http-request
+description: >-
+  Partially update order details (items, notes, delivery address).
+
+
+  **Only allowed while status is `pending`.** Returns 409 if the order has
+  already been confirmed.
+url: "{{baseUrl}}/api/v1/orders/:orderId"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  orderId: "{{orderId}}"
+body:
+  type: json
+  content: |-
+    {
+      "items": [
+        {
+          "productId": "prod_001",
+          "quantity": 3,
+          "size": "large",
+          "addons": ["extra_ice", "mint"]
+        }
+      ],
+      "notes": "No sugar please",
+      "deliveryAddress": {
+        "street": "456 Oak Street",
+        "city": "Lemonville",
+        "state": "CA",
+        "zip": "90211"
+      }
+    }
+order: 4000

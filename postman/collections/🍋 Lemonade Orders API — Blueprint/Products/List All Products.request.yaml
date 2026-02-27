@@ -1,0 +1,29 @@
+$kind: http-request
+description: >-
+  Returns the full menu of lemonade products. Customers use this to browse
+  available items before placing an order.
+
+
+  **Example products:**
+
+  - Classic Lemonade
+
+  - Strawberry Lemonade
+
+  - Mint Lemonade
+
+  - Pink Lemonade
+
+  - Sparkling Lemonade
+url: "{{baseUrl}}/api/v1/products"
+method: GET
+queryParams:
+  - key: available
+    value: "true"
+    disabled: true
+    description: Filter by availability (true | false)
+  - key: category
+    value: signature
+    disabled: true
+    description: Filter by category (signature | seasonal | special)
+order: 1000

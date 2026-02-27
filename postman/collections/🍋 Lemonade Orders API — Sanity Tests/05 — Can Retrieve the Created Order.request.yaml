@@ -1,0 +1,26 @@
+$kind: http-request
+description: Confirms GET /orders/:id returns the correct order using the ID
+  saved from the previous request.
+url: "{{baseUrl}}/api/v1/orders/:orderId"
+method: GET
+pathVariables:
+  orderId: "{{sanityOrderId}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Correct order is returned', function () {
+          const json = pm.response.json();
+          const expectedId = pm.collectionVariables.get('sanityOrderId');
+          pm.expect(json.id).to.equal(expectedId);
+      });
+
+      pm.test('Order status is still pending', function () {
+          const json = pm.response.json();
+          pm.expect(json.status).to.equal('pending');
+      });
+    language: text/javascript
+order: 5000

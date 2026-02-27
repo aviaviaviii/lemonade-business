@@ -1,0 +1,8 @@
+$kind: http-request
+description: Returns full details for a specific product including pricing by
+  size and available add-ons.
+url: "{{baseUrl}}/api/v1/products/:productId"
+method: GET
+pathVariables:
+  productId: "{{productId}}"
+order: 2000

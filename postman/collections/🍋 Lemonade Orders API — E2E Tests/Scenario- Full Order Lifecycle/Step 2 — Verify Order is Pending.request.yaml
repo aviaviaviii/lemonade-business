@@ -1,0 +1,31 @@
+$kind: http-request
+description: Fetches the order and verifies it is in `pending` status before any
+  staff action.
+url: "{{baseUrl}}/api/v1/orders/:orderId"
+method: GET
+pathVariables:
+  orderId: "{{e2eOrderId}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      const json = pm.response.json();
+
+      pm.test('Order ID matches', function () {
+          const expectedId = pm.collectionVariables.get('e2eOrderId');
+          pm.expect(json.id).to.equal(expectedId);
+      });
+
+      pm.test('Order status is pending', function () {
+          pm.expect(json.status).to.equal('pending');
+      });
+
+      pm.test('Customer details are correct', function () {
+          pm.expect(json.customerName).to.equal('E2E Test Customer');
+          pm.expect(json.customerEmail).to.equal('e2e@lemonade-test.com');
+      });
+    language: text/javascript
+order: 2000

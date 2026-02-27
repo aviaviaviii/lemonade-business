@@ -1,0 +1,18 @@
+$kind: http-request
+name: "06 — Cleanup: Cancel Test Order"
+description: Cancels the test order created in request 04. Keeps the environment clean.
+url: "{{baseUrl}}/api/v1/orders/:orderId"
+method: DELETE
+pathVariables:
+  orderId: "{{sanityOrderId}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Order cancelled successfully', function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 204]);
+      });
+
+      // Clean up the variable
+      pm.collectionVariables.unset('sanityOrderId');
+    language: text/javascript
+order: 6000

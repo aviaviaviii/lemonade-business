@@ -1,0 +1,24 @@
+$kind: collection-definition
+description: >-
+  Complete API reference for the Lemonade Business Orders API.
+
+
+  Base URL: {{baseUrl}}
+
+  API Version: v1
+
+
+  This collection is the canonical reference for all endpoints, request shapes,
+  response structures, and query parameters. Not intended for automated testing
+  — see the Sanity and E2E collections for that.
+
+
+  **Order Status Lifecycle:**
+
+  pending → confirmed → preparing → ready → delivered
+
+  (or cancelled from any state before delivered)
+variables:
+  baseUrl: http://localhost:3000
+  orderId: ord_example123
+  productId: prod_001

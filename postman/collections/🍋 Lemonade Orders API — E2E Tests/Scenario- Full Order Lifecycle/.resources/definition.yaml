@@ -1,0 +1,3 @@
+$kind: collection-definition
+name: "Scenario: Full Order Lifecycle"
+order: 1000

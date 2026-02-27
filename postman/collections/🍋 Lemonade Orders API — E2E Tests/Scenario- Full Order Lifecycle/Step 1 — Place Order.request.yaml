@@ -1,0 +1,76 @@
+$kind: http-request
+description: Places a new order with two items. Saves the order ID and total for
+  use in subsequent steps.
+url: "{{baseUrl}}/api/v1/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "customerName": "E2E Test Customer",
+      "customerEmail": "e2e@lemonade-test.com",
+      "customerPhone": "555-9999",
+      "deliveryType": "delivery",
+      "deliveryAddress": {
+        "street": "1 Test Lane",
+        "city": "Lemonville",
+        "state": "CA",
+        "zip": "90210"
+      },
+      "items": [
+        {
+          "productId": "prod_001",
+          "quantity": 2,
+          "size": "large",
+          "addons": ["extra_ice"]
+        },
+        {
+          "productId": "prod_002",
+          "quantity": 1,
+          "size": "medium",
+          "addons": ["mint"]
+        }
+      ],
+      "notes": "E2E TEST ORDER"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Order created with status 201', function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test('Response is valid JSON', function () {
+          pm.response.to.be.json;
+      });
+
+      const json = pm.response.json();
+
+      pm.test('Order has all required fields', function () {
+          pm.expect(json).to.have.property('id');
+          pm.expect(json).to.have.property('status');
+          pm.expect(json).to.have.property('items');
+          pm.expect(json).to.have.property('total');
+          pm.expect(json).to.have.property('customerName');
+          pm.expect(json).to.have.property('createdAt');
+      });
+
+      pm.test('Initial status is pending', function () {
+          pm.expect(json.status).to.equal('pending');
+      });
+
+      pm.test('Items are populated', function () {
+          pm.expect(json.items).to.be.an('array').with.lengthOf.at.least(1);
+      });
+
+      pm.test('Total is a positive number', function () {
+          pm.expect(json.total).to.be.a('number').and.above(0);
+      });
+
+      // Save for subsequent steps
+      pm.collectionVariables.set('e2eOrderId', json.id);
+      pm.collectionVariables.set('e2eOrderTotal', String(json.total));
+    language: text/javascript
+order: 1000

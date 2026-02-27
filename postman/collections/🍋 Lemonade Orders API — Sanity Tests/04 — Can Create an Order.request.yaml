@@ -1,0 +1,57 @@
+$kind: http-request
+description: Confirms POST /orders works end-to-end. Saves the created order ID
+  for subsequent requests.
+url: "{{baseUrl}}/api/v1/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "customerName": "Sanity Test User",
+      "customerEmail": "sanity@lemonade-test.com",
+      "customerPhone": "555-0000",
+      "deliveryType": "pickup",
+      "items": [
+        {
+          "productId": "prod_001",
+          "quantity": 1,
+          "size": "small",
+          "addons": []
+        }
+      ],
+      "notes": "SANITY TEST — safe to cancel"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Order created with status 201', function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test('Response is JSON', function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test('Response has an id', function () {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property('id');
+          pm.expect(json.id).to.be.a('string').and.not.empty;
+          pm.collectionVariables.set('sanityOrderId', json.id);
+      });
+
+      pm.test('Initial status is pending', function () {
+          const json = pm.response.json();
+          pm.expect(json.status).to.equal('pending');
+      });
+
+      pm.test('Response has required order fields', function () {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property('items');
+          pm.expect(json).to.have.property('total');
+          pm.expect(json).to.have.property('customerName');
+          pm.expect(json).to.have.property('createdAt');
+      });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Place a new order. Returns the created order with status `pending`.
+
+  **deliveryType:** delivery | pickup
+
+  Delivery address is required when deliveryType is `delivery`.
+url: "{{baseUrl}}/api/v1/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "customerName": "Jane Smith",
+      "customerEmail": "jane@example.com",
+      "customerPhone": "555-0101",
+      "deliveryType": "delivery",
+      "deliveryAddress": {
+        "street": "123 Sunshine Ave",
+        "city": "Lemonville",
+        "state": "CA",
+        "zip": "90210"
+      },
+      "items": [
+        {
+          "productId": "prod_001",
+          "quantity": 2,
+          "size": "large",
+          "addons": ["extra_ice"]
+        },
+        {
+          "productId": "prod_003",
+          "quantity": 1,
+          "size": "medium",
+          "addons": ["mint", "less_sugar"]
+        }
+      ],
+      "notes": "Please use eco-friendly cups"
+    }
+order: 1000

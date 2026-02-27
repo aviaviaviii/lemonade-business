@@ -1,0 +1,29 @@
+$kind: http-request
+description: "Order is packed and ready for pickup or dispatch. Status
+  transitions: preparing → ready."
+url: "{{baseUrl}}/api/v1/orders/:orderId/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  orderId: "{{e2eOrderId}}"
+body:
+  type: json
+  content: |-
+    {
+      "status": "ready",
+      "note": "Order packed and ready for delivery"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status update returns 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Order status is now ready', function () {
+          const json = pm.response.json();
+          pm.expect(json.status).to.equal('ready');
+      });
+    language: text/javascript
+order: 5000
