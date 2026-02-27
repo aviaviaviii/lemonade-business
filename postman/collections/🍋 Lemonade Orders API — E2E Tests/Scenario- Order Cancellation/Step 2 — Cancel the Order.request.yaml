@@ -14,3 +14,16 @@ scripts:
       pm.collectionVariables.unset('e2eOrderId');
     language: text/javascript
 order: 2000
+responses:
+  - name: 200 OK — Order cancelled
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "id": "ord_cancel99z",
+          "status": "cancelled",
+          "updatedAt": "2026-02-27T15:02:00Z"
+        }

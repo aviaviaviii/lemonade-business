@@ -8,3 +8,22 @@ method: DELETE
 pathVariables:
   productId: "{{productId}}"
 order: 5000
+responses:
+  - name: 204 No Content — Product deleted
+    status: 204
+    headers: {}
+    body:
+      type: text
+      content: ""
+  - name: 409 Conflict — Product has active orders
+    status: 409
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "error": "Conflict",
+          "message": "Cannot delete product prod_001 — it is referenced by 3 active order(s)",
+          "statusCode": 409
+        }

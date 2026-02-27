@@ -25,3 +25,45 @@ body:
       "note": "Order confirmed and sent to kitchen"
     }
 order: 5000
+responses:
+  - name: 200 OK — Status updated to confirmed
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "id": "ord_7f3a9b2c",
+          "status": "confirmed",
+          "customerName": "Jane Smith",
+          "customerEmail": "jane@example.com",
+          "deliveryType": "delivery",
+          "items": [
+            {
+              "productId": "prod_001",
+              "productName": "Classic Lemonade",
+              "quantity": 2,
+              "size": "large",
+              "unitPrice": 4.50,
+              "subtotal": 9.00
+            }
+          ],
+          "subtotal": 12.75,
+          "deliveryFee": 2.00,
+          "tax": 1.19,
+          "total": 15.94,
+          "updatedAt": "2026-02-27T15:10:00Z"
+        }
+  - name: 422 Unprocessable Entity — Invalid status transition
+    status: 422
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "error": "Unprocessable Entity",
+          "message": "Invalid status transition: 'pending' cannot transition to 'delivered'",
+          "statusCode": 422
+        }

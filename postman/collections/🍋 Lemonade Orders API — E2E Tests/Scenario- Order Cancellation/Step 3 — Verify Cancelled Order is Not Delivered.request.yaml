@@ -22,3 +22,16 @@ scripts:
       });
     language: text/javascript
 order: 3000
+responses:
+  - name: 409 Conflict — Invalid transition from cancelled
+    status: 409
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "error": "Conflict",
+          "message": "Invalid status transition: cannot move from 'cancelled' to 'delivered'",
+          "statusCode": 409
+        }

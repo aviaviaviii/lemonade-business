@@ -21,3 +21,15 @@ scripts:
       });
     language: text/javascript
 order: 2000
+responses:
+  - name: 200 OK — Products returned
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        [
+          { "id": "prod_001", "name": "Classic Lemonade", "available": true },
+          { "id": "prod_002", "name": "Strawberry Lemonade", "available": true }
+        ]

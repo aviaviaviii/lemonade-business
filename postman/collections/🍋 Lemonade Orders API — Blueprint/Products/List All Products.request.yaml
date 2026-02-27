@@ -27,3 +27,17 @@ queryParams:
     disabled: true
     description: Filter by category (signature | seasonal | special)
 order: 1000
+responses:
+  - name: 200 OK — Product list
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        [
+          { "id": "prod_001", "name": "Classic Lemonade", "category": "signature", "available": true, "sizes": { "small": 3.00, "medium": 3.75, "large": 4.50 } },
+          { "id": "prod_002", "name": "Strawberry Lemonade", "category": "signature", "available": true, "sizes": { "small": 3.50, "medium": 4.25, "large": 5.00 } },
+          { "id": "prod_003", "name": "Mint Lemonade", "category": "signature", "available": true, "sizes": { "small": 3.25, "medium": 4.00, "large": 4.75 } },
+          { "id": "prod_004", "name": "Pink Lemonade", "category": "signature", "available": true, "sizes": { "small": 3.25, "medium": 4.00, "large": 4.75 } }
+        ]

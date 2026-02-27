@@ -14,3 +14,15 @@ scripts:
       });
     language: text/javascript
 order: 3000
+responses:
+  - name: 200 OK — Orders returned
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "data": [],
+          "pagination": { "page": 1, "limit": 20, "total": 0, "pages": 0 }
+        }

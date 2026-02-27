@@ -32,3 +32,32 @@ scripts:
       pm.collectionVariables.set('e2eOrderId', json.id);
     language: text/javascript
 order: 1000
+responses:
+  - name: 201 Created — Order placed
+    status: 201
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "id": "ord_cancel99z",
+          "status": "pending",
+          "customerName": "Cancel Test Customer",
+          "customerEmail": "cancel@lemonade-test.com",
+          "deliveryType": "pickup",
+          "items": [
+            {
+              "productId": "prod_001",
+              "productName": "Classic Lemonade",
+              "quantity": 1,
+              "size": "small",
+              "unitPrice": 3.00,
+              "subtotal": 3.00
+            }
+          ],
+          "total": 3.26,
+          "notes": "E2E CANCELLATION TEST",
+          "createdAt": "2026-02-27T15:00:00Z",
+          "updatedAt": "2026-02-27T15:00:00Z"
+        }

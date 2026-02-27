@@ -23,3 +23,34 @@ body:
       "addons": ["extra_sugar", "less_sugar", "extra_ice", "mint", "strawberry", "no_ice"]
     }
 order: 4000
+responses:
+  - name: 200 OK — Product updated
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "id": "prod_001",
+          "name": "Classic Lemonade",
+          "description": "Our signature fresh-squeezed lemonade — now with organic lemons!",
+          "category": "signature",
+          "available": true,
+          "sizes": { "small": 3.25, "medium": 4.00, "large": 4.75 },
+          "addons": ["extra_sugar", "less_sugar", "extra_ice", "mint", "strawberry", "no_ice"],
+          "createdAt": "2026-02-01T10:00:00Z",
+          "updatedAt": "2026-02-27T15:05:00Z"
+        }
+  - name: 404 Not Found — Product does not exist
+    status: 404
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "error": "Not Found",
+          "message": "Product with ID prod_999 not found",
+          "statusCode": 404
+        }

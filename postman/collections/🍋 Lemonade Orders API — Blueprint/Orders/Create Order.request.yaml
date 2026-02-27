@@ -40,3 +40,69 @@ body:
       "notes": "Please use eco-friendly cups"
     }
 order: 1000
+responses:
+  - name: 201 Created — Order placed
+    status: 201
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "id": "ord_7f3a9b2c",
+          "status": "pending",
+          "customerName": "Jane Smith",
+          "customerEmail": "jane@example.com",
+          "customerPhone": "555-0101",
+          "deliveryType": "delivery",
+          "deliveryAddress": {
+            "street": "123 Sunshine Ave",
+            "city": "Lemonville",
+            "state": "CA",
+            "zip": "90210"
+          },
+          "items": [
+            {
+              "productId": "prod_001",
+              "productName": "Classic Lemonade",
+              "quantity": 2,
+              "size": "large",
+              "unitPrice": 4.50,
+              "addons": ["extra_ice"],
+              "subtotal": 9.00
+            },
+            {
+              "productId": "prod_003",
+              "productName": "Mint Lemonade",
+              "quantity": 1,
+              "size": "medium",
+              "unitPrice": 3.75,
+              "addons": ["mint", "less_sugar"],
+              "subtotal": 3.75
+            }
+          ],
+          "subtotal": 12.75,
+          "deliveryFee": 2.00,
+          "tax": 1.19,
+          "total": 15.94,
+          "notes": "Please use eco-friendly cups",
+          "estimatedReadyAt": "2026-02-27T15:30:00Z",
+          "createdAt": "2026-02-27T15:00:00Z",
+          "updatedAt": "2026-02-27T15:00:00Z"
+        }
+  - name: 400 Bad Request — Validation error
+    status: 400
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "error": "Bad Request",
+          "message": "Validation failed",
+          "statusCode": 400,
+          "details": [
+            { "field": "items", "message": "At least one item is required" },
+            { "field": "deliveryAddress", "message": "deliveryAddress is required when deliveryType is delivery" }
+          ]
+        }

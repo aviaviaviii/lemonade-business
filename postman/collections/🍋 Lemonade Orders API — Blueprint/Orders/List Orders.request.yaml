@@ -30,3 +30,23 @@ queryParams:
     disabled: true
     description: "Results per page (default: 20, max: 100)"
 order: 2000
+responses:
+  - name: 200 OK — Paginated order list
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "data": [
+            { "id": "ord_7f3a9b2c", "status": "pending", "customerName": "Jane Smith", "total": 15.94, "createdAt": "2026-02-27T15:00:00Z" },
+            { "id": "ord_4a1e8d7f", "status": "preparing", "customerName": "Bob Jones", "total": 9.50, "createdAt": "2026-02-27T14:30:00Z" }
+          ],
+          "pagination": {
+            "page": 1,
+            "limit": 20,
+            "total": 2,
+            "pages": 1
+          }
+        }

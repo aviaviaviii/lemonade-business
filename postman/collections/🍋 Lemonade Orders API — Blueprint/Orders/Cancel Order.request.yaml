@@ -8,3 +8,45 @@ method: DELETE
 pathVariables:
   orderId: "{{orderId}}"
 order: 6000
+responses:
+  - name: 200 OK — Order cancelled
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "id": "ord_7f3a9b2c",
+          "status": "cancelled",
+          "customerName": "Jane Smith",
+          "customerEmail": "jane@example.com",
+          "deliveryType": "delivery",
+          "items": [
+            {
+              "productId": "prod_001",
+              "productName": "Classic Lemonade",
+              "quantity": 2,
+              "size": "large",
+              "unitPrice": 4.50,
+              "subtotal": 9.00
+            }
+          ],
+          "subtotal": 12.75,
+          "deliveryFee": 2.00,
+          "tax": 1.19,
+          "total": 15.94,
+          "updatedAt": "2026-02-27T15:10:00Z"
+        }
+  - name: 409 Conflict — Order already delivered
+    status: 409
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "error": "Conflict",
+          "message": "Cannot cancel an order that has already been delivered",
+          "statusCode": 409
+        }

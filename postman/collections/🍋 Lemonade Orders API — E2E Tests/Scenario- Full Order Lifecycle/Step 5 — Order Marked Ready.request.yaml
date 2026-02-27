@@ -27,3 +27,44 @@ scripts:
       });
     language: text/javascript
 order: 5000
+responses:
+  - name: 200 OK — Order ready for pickup/delivery
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "id": "ord_e2e99a1b",
+          "status": "ready",
+          "customerName": "E2E Test Customer",
+          "customerEmail": "e2e@lemonade-test.com",
+          "deliveryType": "delivery",
+          "items": [
+            {
+              "productId": "prod_001",
+              "productName": "Classic Lemonade",
+              "quantity": 2,
+              "size": "large",
+              "unitPrice": 4.50,
+              "addons": ["extra_ice"],
+              "subtotal": 9.00
+            },
+            {
+              "productId": "prod_002",
+              "productName": "Strawberry Lemonade",
+              "quantity": 1,
+              "size": "medium",
+              "unitPrice": 4.00,
+              "addons": ["mint"],
+              "subtotal": 4.00
+            }
+          ],
+          "subtotal": 13.00,
+          "deliveryFee": 2.00,
+          "tax": 1.24,
+          "total": 16.24,
+          "createdAt": "2026-02-27T15:00:00Z",
+          "updatedAt": "2026-02-27T15:05:00Z"
+        }

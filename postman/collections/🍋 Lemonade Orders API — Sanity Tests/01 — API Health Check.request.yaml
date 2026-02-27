@@ -14,3 +14,17 @@ scripts:
       });
     language: text/javascript
 order: 1000
+responses:
+  - name: 200 OK — API is alive
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      type: json
+      content: |-
+        {
+          "status": "ok",
+          "uptime": 7523,
+          "timestamp": "2026-02-27T15:00:00Z",
+          "version": "1.0.0"
+        }
